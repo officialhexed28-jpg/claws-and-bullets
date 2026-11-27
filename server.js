@@ -5,6 +5,7 @@
 //
 // Protocol (text):
 //   unang mensahe ng client:  "join|ROOMCODE|uid"
+//   "ping|oras"               -> sasagot ng "pong|oras" sa nagpadala lang (pang-sukat ng ms)
 //   lahat ng sumunod:         kahit ano -> ipapasa sa ibang players sa room (hindi sa nagpadala)
 //
 // Run:  npm install  ->  npm start
@@ -46,6 +47,12 @@ wss.on('connection', (ws) => {
 
   ws.on('message', (data) => {
     const msg = data.toString();
+
+    // ping: isauli agad sa nagpadala (para masukat ang ms)
+    if (msg.startsWith('ping|')) {
+      ws.send('pong|' + msg.slice(5));
+      return;
+    }
 
     // pagsali sa room
     if (msg.startsWith('join|')) {
