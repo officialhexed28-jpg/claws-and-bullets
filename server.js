@@ -17,16 +17,16 @@ const PORT = process.env.PORT || 8080;
 const MAX_PLAYERS = 4;          // pareho sa Lobby
 const MAX_MSG_BYTES = 64 * 1024; // proteksyon laban sa sobrang laking mensahe
 
+// code -> Set ng mga socket
+const rooms = new Map();
+
 // HTTP server: para sa health check ng hosting (Render, Railway, atbp.)
 const server = http.createServer((req, res) => {
   res.writeHead(200, { 'Content-Type': 'text/plain' });
-  res.end('Claws & Bullets server OK  |  rooms: ' + rooms.size + '\n');
+  res.end('Claws & Bullets server OK v2 (ping)  |  rooms: ' + rooms.size + '\n');
 });
 
 const wss = new WebSocketServer({ server, maxPayload: MAX_MSG_BYTES });
-
-// code -> Set ng mga socket
-const rooms = new Map();
 
 function leave(ws) {
   if (!ws.code) return;
