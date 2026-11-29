@@ -1,15 +1,13 @@
 {
-  "name": "claws-server",
-  "version": "1.0.0",
-  "description": "Relay server for Claws & Bullets co-op",
+  "name": "claws-and-bullets-relay",
+  "version": "4.0.0",
+  "description": "Claws & Bullets relay server (WebSocket) + server-authoritative coin validation",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
   },
-  "engines": {
-    "node": ">=18"
-  },
   "dependencies": {
-    "ws": "^8.18.0"
+    "ws": "^8.18.0",
+    "firebase-admin": "^12.6.0"
   }
 }
