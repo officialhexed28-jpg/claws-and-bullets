@@ -1,0 +1,13 @@
+# HUWAG KAILANMAN I-COMMIT ANG FIREBASE SERVICE ACCOUNT KEY
+# Ito ang "password" papunta sa buong Firebase project mo. Ilagay ito sa
+# Render gamit ang "Secret Files" feature, hindi dito sa GitHub.
+serviceAccountKey.json
+*serviceAccount*.json
+
+# Node.js dependencies (i-install ulit ni Render gamit ang npm install)
+node_modules/
+
+# ibang karaniwang bagay na hindi kailangan sa repo
+.env
+.DS_Store
+npm-debug.log
